@@ -3,36 +3,520 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog</title>
+    <title>Blogscale</title>
+    <meta
+      name="description"
+      content="Blogscale is a quiet desk for technical articles. Browse sample pieces, search the list, and read one without leaving the page."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body id="top">
+    <header class="header">
+      <div class="nav">
+        <a class="logo" href="#top">
+          <p class="wordmark">
+            Blog<span id="hdd1" class="mark-scale">scale</span
+            ><span id="hdd2" class="mark-dot">.</span>
+          </p>
+        </a>
+
+        <input class="nav-check" type="checkbox" id="nav-toggle" />
+        <label class="nav-toggle" for="nav-toggle">
+          <span class="sr-only">Menu</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <div class="links" id="site-links">
+          <ul>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#how">How it Works</a></li>
+            <li><a href="#developers">For Developers</a></li>
+            <li><a href="#articles">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
     <main>
-      <div class="wallpaper"></div>
-      <header>
-        <div class="logo-container">
-          <div class="logo">
-            <img
-              src="https://blog.storymirror.com/assets/v2/img/logo.png"
-              alt="blog logo"
-            />
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="container">
+            <p class="eyebrow">Developer publishing</p>
+            <h1>
+              Ship articles developers finish<span class="mark-dot">.</span>
+            </h1>
+            <div class="hero-p">
+              <p>
+                Blogscale is a desk for technical articles — tutorials, notes,
+                and postmortems — laid out so the writing stays in front. Browse
+                the latest pieces, or see how a draft becomes a page.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#articles">Browse articles</a>
+              <a class="btn btn-secondary" href="#how">How it works</a>
+            </div>
+          </div>
+
+          <article class="hero-article" id="featured">
+            <div class="hero-cover">
+              <span class="chip chip-float">Featured</span>
+            </div>
+            <div class="hero-body">
+              <p class="byline">
+                <span class="chip">Platform</span>
+                <time datetime="2026-11-20">Nov 20, 2026</time>
+              </p>
+              <h2>
+                <button type="button" class="card-open">
+                  Release notes are a product surface
+                </button>
+              </h2>
+              <p class="excerpt">
+                Treat the changelog as something people read on purpose: one
+                idea, a short path through the changes, and a link that still
+                works next year.
+              </p>
+              <p class="card-meta">9 min read</p>
+              <button type="button" class="text-link card-open">
+                Read article
+              </button>
+              <template>
+                <p>
+                  A changelog is often a list of commit subjects. Readers meet
+                  it when something they rely on has changed, so the page has to
+                  answer what changed, who it affects, and what to do next.
+                </p>
+                <p>
+                  Blogscale treats that page like an article: a title a person
+                  can scan, a short summary, and a link that stays put. This
+                  sample is static markup, ready to be swapped for a record from
+                  an API later.
+                </p>
+              </template>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="how band" id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>How it works</h2>
+            <p>Three steps from a draft to a page someone can find later.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span>1</span>
+              <h3>Capture</h3>
+              <p>
+                Start with a title, a summary, and the tags a reader would
+                search for.
+              </p>
+            </article>
+            <article class="step">
+              <span>2</span>
+              <h3>Shape</h3>
+              <p>
+                Edit in a measure built for prose and code samples, with the
+                summary kept in view.
+              </p>
+            </article>
+            <article class="step">
+              <span>3</span>
+              <h3>Publish</h3>
+              <p>
+                Give the piece a stable link, a reading time, and a place in the
+                list readers can search.
+              </p>
+            </article>
           </div>
         </div>
+      </section>
 
-        <!-- End of Logo Container-->
+      <section class="cta band" id="articles">
+        <div class="wrap">
+          <div class="cta-title">
+            <div>
+              <h2>Recent Articles</h2>
+              <p class="result-count" aria-live="polite">6 articles</p>
+            </div>
+            <label class="search">
+              <span class="sr-only">Search articles</span>
+              <input type="search" id="search" placeholder="Search articles" />
+            </label>
+          </div>
 
-        <!-- Navigation -->
+          <div class="cta-articles">
+            <div class="cta-grid">
+              <article
+                class="card"
+                data-tone="1"
+                data-search="custom properties palette retune css variables buttons panels navbar headings"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">CSS</span>
+                  <time datetime="2026-11-02">Nov 2, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    Custom properties for a palette you can retune
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  How a handful of variables can drive buttons, panels, and type
+                  without a second stylesheet.
+                </p>
+                <p class="card-meta">8 min read</p>
+                <template>
+                  <p>
+                    The colors on this site live in one place. Buttons, panels,
+                    the navbar, and headings pick them up by name, so a new
+                    swatch does not mean a hunt through the stylesheet.
+                  </p>
+                  <p>
+                    Readable text uses the title color from that same palette.
+                    The light blues stay on surfaces, where they keep their
+                    contrast.
+                  </p>
+                </template>
+              </article>
 
-        <div class="nav">
-          <div class="nav-links">
-            <ul>
-              <li><a class="active" href="#">Home</a></li>
-              <li><a href="#">Articles</a></li>
-              <li><a href="#">About Us</a></li>
-            </ul>
+              <article
+                class="card"
+                data-tone="2"
+                data-search="postmortems incident write-ups timeline impact fix writing"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">Writing</span>
+                  <time datetime="2026-10-18">Oct 18, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    Postmortems people finish reading
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  A structure for incident write-ups that keeps the timeline,
+                  the impact, and the fix in that order.
+                </p>
+                <p class="card-meta">6 min read</p>
+                <template>
+                  <p>
+                    Start with the impact, then the timeline, then the fix.
+                    Readers who were not in the room can follow that order
+                    without a meeting recording.
+                  </p>
+                  <p>
+                    Keep the summary to a few lines. The card in the list should
+                    tell someone whether this is the incident they came to read.
+                  </p>
+                </template>
+              </article>
+
+              <article
+                class="card"
+                data-tone="3"
+                data-search="filter search javascript list network empty state articles"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">JavaScript</span>
+                  <time datetime="2026-10-04">Oct 4, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    Filter a list before you call the network
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  A search box that narrows the articles already on the page,
+                  and what to show when none match.
+                </p>
+                <p class="card-meta">7 min read</p>
+                <template>
+                  <p>
+                    The search field on this page narrows the cards already in
+                    the document. Nothing is fetched, which fits a small set of
+                    articles and stands in before a server exists.
+                  </p>
+                  <p>
+                    When the query matches nothing, the list says so plainly
+                    instead of showing an empty grid.
+                  </p>
+                </template>
+              </article>
+
+              <article
+                class="card"
+                data-tone="4"
+                data-search="layout 1120 pixel page header hero grid measure alignment"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">Layout</span>
+                  <time datetime="2026-09-16">Sep 16, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    The 1120-pixel page
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  One measure for the header, the hero, and the card grid, so
+                  the reading column never drifts.
+                </p>
+                <p class="card-meta">5 min read</p>
+                <template>
+                  <p>
+                    The header, the hero, and the article grid share one max
+                    width. Alignment is the thing people notice when it is
+                    missing.
+                  </p>
+                  <p>
+                    Inside that width, the hero splits into a reading column and
+                    a featured article. On a narrow screen those stack, in that
+                    order.
+                  </p>
+                </template>
+              </article>
+
+              <article
+                class="card"
+                data-tone="5"
+                data-search="sticky navbar pale background border type css"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">CSS</span>
+                  <time datetime="2026-08-28">Aug 28, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    Sticky bars on pale backgrounds
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  A navbar can stay light and still separate from the page.
+                  Borders and type do more than a dark fill.
+                </p>
+                <p class="card-meta">9 min read</p>
+                <template>
+                  <p>
+                    A pale navbar can sit over a pale page and disappear. A
+                    hairline border and darker type keep it visible without
+                    turning the bar into a solid slab.
+                  </p>
+                  <p>
+                    It stays stuck to the top so the section links remain
+                    available while you move through the articles.
+                  </p>
+                </template>
+              </article>
+
+              <article
+                class="card"
+                data-tone="6"
+                data-search="portfolio product demonstration samples menu search reader"
+              >
+                <div class="card-cover"></div>
+                <p class="byline">
+                  <span class="chip">Notes</span>
+                  <time datetime="2026-08-09">Aug 9, 2026</time>
+                </p>
+                <h3>
+                  <button type="button" class="card-open">
+                    A portfolio piece that behaves like a product
+                  </button>
+                </h3>
+                <p class="excerpt">
+                  Sample articles, a working search field, and navigation that
+                  lands on real sections.
+                </p>
+                <p class="card-meta">4 min read</p>
+                <template>
+                  <p>
+                    This page is a front-end demonstration of Blogscale. The
+                    articles are samples, the colors come from the palette in
+                    :root, and the layout is plain CSS.
+                  </p>
+                  <p>
+                    The useful part is the behavior: a menu, a featured piece, a
+                    grid, a search field, and a reader that opens the article
+                    you chose.
+                  </p>
+                </template>
+              </article>
+            </div>
+            <p class="empty" hidden>No articles match that search.</p>
           </div>
         </div>
-      </header>
+      </section>
+
+      <section class="faq band" id="faq">
+        <div class="wrap">
+          <h2>FAQ</h2>
+          <div class="faq-list">
+            <details>
+              <summary>What is Blogscale?</summary>
+              <p>
+                A front-end demonstration of a publishing desk: a header, a
+                featured article, and a searchable list of recent pieces.
+              </p>
+            </details>
+            <details>
+              <summary>Are the articles from a server?</summary>
+              <p>
+                Not yet. The cards are sample markup standing in for an API or
+                database. Search filters that markup in the browser.
+              </p>
+            </details>
+            <details>
+              <summary>How do I change the colors?</summary>
+              <p>
+                Edit the custom properties on <code>:root</code>. Panels,
+                buttons, the navbar, and headings all read from that palette.
+              </p>
+            </details>
+            <details>
+              <summary>Does the layout work on a phone?</summary>
+              <p>
+                Yes. The navigation collapses into a menu, and the article grid
+                drops to a single column.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="developers band" id="developers">
+        <div class="wrap developers-inner">
+          <div>
+            <h2>For developers</h2>
+            <p class="lede">
+              The interface is HTML and CSS, plus a few lines of JavaScript for
+              search and the reader. Color comes from custom properties, so the
+              palette in <code>:root</code> is the source of truth.
+            </p>
+          </div>
+          <pre><code>:root {
+  --primary-panel-color: #e2eafc;
+  --tertiary-color: #bbd0ff;
+  --btn-color: #abc4ff;
+  --navbar-color: #edf2fb;
+  --title-color: #3d405b;
+}</code></pre>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer band" id="resources">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="wordmark">
+            Blog<span class="mark-scale">scale</span
+            ><span class="mark-dot">.</span>
+          </p>
+          <p class="footer-note">
+            A front-end demonstration. The articles on this page are samples.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Resources">
+          <p>Resources</p>
+          <a href="#how">How it works</a>
+          <a href="#articles">Recent articles</a>
+          <a href="#developers">Palette and layout</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="reader">
+      <div class="reader-top">
+        <p class="chip" id="reader-chip"></p>
+        <button type="button" class="reader-close" id="reader-close">
+          Close
+        </button>
+      </div>
+      <h2 id="reader-title"></h2>
+      <p class="reader-meta" id="reader-meta"></p>
+      <div class="reader-body" id="reader-body"></div>
+    </dialog>
+
+    <script>
+      const search = document.querySelector("#search");
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const empty = document.querySelector(".empty");
+      const count = document.querySelector(".result-count");
+      const reader = document.querySelector("#reader");
+      const readerChip = document.querySelector("#reader-chip");
+      const readerTitle = document.querySelector("#reader-title");
+      const readerMeta = document.querySelector("#reader-meta");
+      const readerBody = document.querySelector("#reader-body");
+      const navToggle = document.querySelector("#nav-toggle");
+
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const show = card.dataset.search.includes(query);
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        empty.hidden = visible !== 0;
+        count.textContent = visible === 1 ? "1 article" : visible + " articles";
+      });
+
+      document.querySelectorAll(".card-open").forEach((button) => {
+        button.addEventListener("click", () => {
+          const article = button.closest("article");
+          const template = article.querySelector("template");
+          const chip = article.querySelector(".byline .chip");
+          const time = article.querySelector("time");
+          const read = article.querySelector(".card-meta");
+
+          readerChip.textContent = chip ? chip.textContent : "Article";
+          readerTitle.textContent = article
+            .querySelector("h2, h3")
+            .textContent.trim();
+          readerMeta.textContent = [
+            read && read.textContent.trim(),
+            time && time.textContent.trim(),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          readerBody.replaceChildren(template.content.cloneNode(true));
+          reader.scrollTop = 0;
+          reader.showModal();
+        });
+      });
+
+      document
+        .querySelector("#reader-close")
+        .addEventListener("click", () => reader.close());
+
+      reader.addEventListener("click", (event) => {
+        if (event.target === reader) reader.close();
+      });
+
+      document.querySelectorAll(".links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navToggle.checked = false;
+        });
+      });
+    </script>
   </body>
 </html>
